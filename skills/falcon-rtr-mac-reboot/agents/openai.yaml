@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon Mac Reboots"
+  short_description: "Notify, reboot, and verify Macs through Falcon RTR"
+  default_prompt: "Use $falcon-mcp:falcon-rtr-mac-reboot to check readiness and draft the macOS restart notice. Send no commands or notifications."

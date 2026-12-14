@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon - Compliance - HITRUST Evidence Collection"
+  short_description: "Collect and validate Falcon HITRUST evidence"
+  default_prompt: "Use $falcon-mcp:falcon-compliance-hitrust-evidence-collection to collect current CID-scoped Falcon evidence, match prior artifact formats, and validate results before any authorized upload."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon - Investigate - Scope and Timeline"
+  short_description: "Scope incidents and reconstruct timelines"
+  default_prompt: "Use $falcon-mcp:falcon-investigate-incident-scope-timeline to scope a Falcon incident and reconstruct its evidence timeline using read-only data."

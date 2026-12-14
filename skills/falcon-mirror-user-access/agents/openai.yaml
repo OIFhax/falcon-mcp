@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon Mirror User Access"
+  short_description: "Mirror Falcon roles and CID access safely"
+  default_prompt: "Use $falcon-mcp:falcon-mirror-user-access to compare the specified accounts and show proposed group and role changes without applying them."

@@ -220,3 +220,15 @@ memory-bank/
 
 # ADK
 .adk/
+
+# Private operator state stays outside the Codex plugin.
+/evidence/
+/reports/
+/artifacts/
+/output/
+/tmp/
+.DS_Store
+credentials.private.json
+*.private.json
+/codex.json
+/skills/**/codex.json

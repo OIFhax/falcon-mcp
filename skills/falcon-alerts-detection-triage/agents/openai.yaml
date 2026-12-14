@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon - Alerts - Detection Triage"
+  short_description: "Triage and disposition Falcon alerts"
+  default_prompt: "Use $falcon-mcp:falcon-alerts-detection-triage to investigate and disposition a CrowdStrike Falcon alert without changing production state."

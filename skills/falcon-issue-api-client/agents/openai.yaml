@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon API Client Issuance"
+  short_description: "Collect scopes and issue Falcon credentials securely"
+  default_prompt: "Use $falcon-mcp:falcon-issue-api-client to prepare an API scope request and protected handoff plan. Send nothing and create no client."

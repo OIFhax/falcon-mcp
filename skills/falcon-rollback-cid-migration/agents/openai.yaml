@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon CID Migration Rollback"
+  short_description: "Return migrated hosts and undo temporary CID setup"
+  default_prompt: "Use $falcon-mcp:falcon-rollback-cid-migration to review the migration record and prepare the rollback and verification steps without changing hosts."

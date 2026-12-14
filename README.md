@@ -3,6 +3,10 @@
 
 # falcon-mcp
 
+**Using Codex?** [Install Falcon MCP and all 20 operator skills](docs/deployment/codex-plugin.md)
+in one plugin. See the [skill catalog](docs/deployment/codex-skills.md) for examples or
+[AGENTS.md](AGENTS.md) for agent-assisted setup.
+
 [![PyPI version](https://badge.fury.io/py/falcon-mcp.svg)](https://badge.fury.io/py/falcon-mcp)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/falcon-mcp)](https://pypi.org/project/falcon-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -1846,7 +1850,9 @@ You can integrate the Falcon MCP server with your editor or AI assistant. Here a
 
 ### Codex Plugin (No Docker)
 
-Install this fork as a Codex plugin to run Falcon MCP locally through `uv`, with no Docker dependency.
+The Codex plugin runs Falcon MCP locally through `uv` and includes
+[20 operator skills](docs/deployment/codex-skills.md) with their scripts, templates and playbooks.
+One installation enables the server and the skills. There is no separate skill-copy step.
 The plugin requires a Falcon API client ID and client secret. Its interactive setup helper saves
 credentials outside the repository and plugin cache so the Codex desktop app can use them.
 

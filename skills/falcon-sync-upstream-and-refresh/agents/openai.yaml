@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon Upstream Refresh"
+  short_description: "Safely sync Falcon MCP and refresh Docker"
+  default_prompt: "Use $falcon-mcp:falcon-sync-upstream-and-refresh to compare the authorized fork to upstream and plan a refresh. Do not push or restart services."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon Endpoint Troubleshooting"
+  short_description: "Investigate endpoint health and policy issues"
+  default_prompt: "Use $falcon-mcp:falcon-endpoint-troubleshooting to investigate a slow Falcon endpoint and compare it with a healthy reference host."

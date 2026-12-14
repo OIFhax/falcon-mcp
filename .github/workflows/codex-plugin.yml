@@ -5,6 +5,9 @@ on:
     branches: [main, codex/falcon-codex-plugin]
     paths:
       - '.codex-plugin/**'
+      - 'AGENTS.md'
+      - 'docs/deployment/codex-*.md'
+      - 'skills/**'
       - '.agents/plugins/**'
       - '.mcp.json'
       - 'falcon_mcp/**'
@@ -16,6 +19,9 @@ on:
   pull_request:
     paths:
       - '.codex-plugin/**'
+      - 'AGENTS.md'
+      - 'docs/deployment/codex-*.md'
+      - 'skills/**'
       - '.agents/plugins/**'
       - '.mcp.json'
       - 'falcon_mcp/**'

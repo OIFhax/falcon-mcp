@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon - Response - Containment and Recovery"
+  short_description: "Plan containment, eradication, and recovery"
+  default_prompt: "Use $falcon-mcp:falcon-response-containment-recovery-plan to create an evidence-based containment and recovery plan without executing invasive actions."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon API Client Scope Sync"
+  short_description: "Compare and sync approved API client permissions"
+  default_prompt: "Use $falcon-mcp:danger-falcon-api-client-sync to produce a read-only comparison of the approved source and target clients. Report the plan before applying any changes."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon Hunt Identity Lateral Movement"
+  short_description: "Hunt identity abuse and lateral movement"
+  default_prompt: "Use $falcon-mcp:falcon-hunt-identity-lateral-movement to hunt for identity abuse and lateral movement in CrowdStrike Falcon."

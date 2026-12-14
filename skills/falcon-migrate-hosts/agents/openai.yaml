@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon CID Migration"
+  short_description: "Migrate one host or an uploaded list between Falcon CIDs"
+  default_prompt: "Use $falcon-mcp:falcon-migrate-hosts to validate the host list and prepare a CID migration plan without moving hosts."

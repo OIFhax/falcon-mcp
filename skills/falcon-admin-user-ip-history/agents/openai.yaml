@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon - Admin - User IP History"
+  short_description: "Trace a Falcon user to endpoint IP history"
+  default_prompt: "Use $falcon-mcp:falcon-admin-user-ip-history to find all retained local and public IP addresses associated with a Falcon user."

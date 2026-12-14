@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon - Message Center - Submit Support Ticket"
+  short_description: "Submit CrowdStrike product support cases through Falcon MCP"
+  default_prompt: "Use $falcon-mcp:falcon-message-center-submit-support-ticket to check for an existing case and draft a product support request for review. Do not submit it."

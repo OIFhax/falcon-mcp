@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon Login and MFA Troubleshooting"
+  short_description: "Diagnose Falcon sign-in and blank MFA enrollment"
+  default_prompt: "Use $falcon-mcp:falcon-troubleshoot-login-mfa to diagnose a Falcon login or MFA enrollment issue."

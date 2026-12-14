@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon - Hunt - C2 and Exfiltration"
+  short_description: "Hunt C2 and outbound data movement"
+  default_prompt: "Use $falcon-mcp:falcon-hunt-c2-exfiltration to hunt for command-and-control and data-exfiltration activity in CrowdStrike Falcon."

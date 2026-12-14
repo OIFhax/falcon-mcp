@@ -3,13 +3,28 @@
 <!-- meta:section deployment -->
 <!-- meta:link-base /falcon-mcp/ -->
 
-The Falcon MCP plugin runs the Python server locally over stdio. Codex starts and stops the server;
-Docker and a separately hosted HTTP endpoint are unnecessary. The plugin includes the server from
-this repository and uses its locked Python dependencies.
+# Install Falcon MCP and its 20 Codex skills
+
+The plugin runs the Python server locally over stdio. Codex starts and stops it using uv and the
+locked dependencies in this repository. One plugin install includes the [20 operator skills](codex-skills.md),
+their reference guides, scripts and template. You can use it without Docker.
+
+## Ask Codex to set it up
+
+Open a trusted clone of the chosen fork in local Codex and paste this request.
+
+> Follow AGENTS.md to install Falcon MCP and all bundled skills from this fork. Check for an
+> existing install first. Keep my other plugins and skills intact. Give me the terminal command
+> for private credential entry if needed. Verify discovery and connectivity with read-only checks
+> and report what remains unverified. Do not make Falcon changes.
+
+For manual setup, follow the steps below. Each operator needs their own approved credentials.
+Never paste credentials in a chat or an installation command. The [agent instructions](../../AGENTS.md)
+also describe the verification steps.
 
 ## Prerequisites
 
-- Codex with plugin support (`codex plugin --help`).
+- Git and a Codex CLI with plugin support (`codex plugin --help`).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) available on the PATH used by Codex.
 - Python 3.11 or higher. uv can download a compatible Python runtime when one is unavailable locally.
 - A Falcon API **client ID and client secret**, created in Falcon's API Clients and Keys page, with
@@ -22,22 +37,27 @@ credential and is not used by this stdio plugin.
 
 ## Configure your Falcon connection
 
-Choose one fork as your installation source. Both publish the plugin on `main`.
-For OIFhax:
+Choose one fork as your installation source. Both publish the plugin on `main`. Use the HTS fork
+for an HTS-managed installation and authenticate Git with your organization's approved account.
+If you already have a trusted checkout of the intended version, use that directory.
+
+For OIFhax, clone the public repository.
 
 ```bash
 git clone --branch main https://github.com/OIFhax/falcon-mcp.git
 cd falcon-mcp
 ```
 
-For HTS-CyberSecurity, use this clone command instead:
+For HTS-CyberSecurity, clone the internal repository.
 
 ```bash
 git clone --branch main https://github.com/hts-cybersecurity/falcon-mcp.git
 cd falcon-mcp
 ```
 
-From the cloned repository, run the setup helper in your terminal:
+For a new connection, run the setup helper in your own terminal from the cloned repository.
+If you already have a working connection, skip to `--check-config`. Running `--configure` replaces
+the saved credentials. Confirm the API URL against your approved Falcon region before saving.
 
 ```bash
 uv run --locked --no-dev --no-env-file python -m falcon_mcp.codex_plugin --configure
@@ -61,19 +81,23 @@ required credentials are absent.
 
 ## Install in Codex
 
-Add the same fork you cloned as a marketplace. For OIFhax:
+Check for an existing marketplace first with `codex plugin marketplace list`.
+If `falcon-mcp` is already registered, check its source and follow [the update steps](#update-or-remove).
+For a fresh installation, add the same fork you cloned.
+
+For OIFhax, run the following command.
 
 ```bash
 codex plugin marketplace add OIFhax/falcon-mcp --ref main
 ```
 
-For HTS-CyberSecurity, use this command instead:
+For HTS-CyberSecurity, run the following command.
 
 ```bash
 codex plugin marketplace add hts-cybersecurity/falcon-mcp --ref main
 ```
 
-Then install the plugin:
+Then install the plugin and check the listing.
 
 ```bash
 codex plugin add falcon-mcp@falcon-mcp
@@ -97,18 +121,52 @@ This plugin runs on your computer and requires a local chat with access to uv an
 
 ## Verify connectivity
 
-In a new chat, ask:
+First, look for Falcon MCP in the new chat's skills picker. Select the plugin's
+`falcon-mcp:falcon-alerts-detection-triage` entry and ask it to outline a triage plan without calling any
+tools. See the [catalog](codex-skills.md) for the full list. Use the picker to distinguish
+a personal copy if the same name appears twice.
+
+Now check the server connection.
 
 > Use the Falcon MCP plugin to run `falcon_startup_check`. Report whether Falcon is connected, which
 > API region is active, and which modules are enabled.
 
 `falcon_startup_check` is a read-only check. Confirm `connected` is `true` and that the region and
-enabled modules match your intended connection. All server modules are available; module selection,
-API scopes, and any configured tool restrictions determine which operations you can use.
+enabled modules match your intended connection. This check verifies authentication. Use a scoped
+read of a known, approved record to confirm the target tenant and permission for your task.
+In dynamic mode, use `falcon_list_enabled_tools` to check inventory and `falcon_search_tools` to find
+the appropriate read. Inventory alone does not verify API access.
+
+For read-only work, use an API client with only the required read scopes.
+See [optional settings](#optional-settings) for the server's additional read-only filter.
+API management, messaging and some helpers have [separate requirements](codex-skills.md#what-the-operator-supplies).
 
 If authentication fails, check the API region and credentials, then run `--configure` again. A
 permission error from a particular tool may require updating that API client's scopes. The
 [credentials guide](../getting-started/credentials.md) explains Falcon API client setup.
+
+## Update or remove
+
+For a Git-backed install, check that the existing marketplace points to the intended owner
+and refresh it. Install the refreshed plugin, restart Codex and repeat both verification checks.
+
+```bash
+codex plugin marketplace list
+codex plugin marketplace upgrade falcon-mcp
+codex plugin add falcon-mcp@falcon-mcp
+codex plugin list --marketplace falcon-mcp
+```
+
+If the CLI reports the old plugin is already installed, remove just that plugin and repeat
+`codex plugin add falcon-mcp@falcon-mcp`. If you see missing skills, confirm the enabled plugin
+version is 0.2.0 or later, restart Codex and start a fresh local chat. Check your workspace's
+plugin policy and that the desktop app can find uv. Preserve personal skill copies and other MCP
+entries until you have verified the new install.
+
+To uninstall, run `codex plugin remove falcon-mcp@falcon-mcp`. To switch sources or retire this
+marketplace, remove the plugin first and then run `codex plugin marketplace remove falcon-mcp`.
+Keep the external credentials private. Removing a plugin does not revoke a Falcon API client.
+For a local bundle, build a new directory and register that bundle instead of upgrading a Git source.
 
 ## Configuration sources
 
@@ -181,6 +239,7 @@ through uv. Codex installs a copy in its plugin cache, so editing the checkout d
 the running plugin. Rebuild into a fresh output directory and refresh or reinstall the local plugin
 after changes, restart Codex, and test in a new chat.
 
-See OpenAI's [plugin packaging guide](https://developers.openai.com/plugins/build/plugins) for
+See OpenAI's [CLI reference](https://developers.openai.com/codex/cli/reference/) and
+[plugin packaging guide](https://developers.openai.com/plugins/build/plugins) for
 marketplace behavior and [local MCP server documentation](https://developers.openai.com/plugins/deploy/desktop-only)
 for stdio plugin execution.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon Weak Password Posture"
+  short_description: "Distinguish weak passwords from account takeover"
+  default_prompt: "Use $falcon-mcp:falcon-investigate-weak-password-posture to assess weak and exposed credentials in the authorized CIDs and report coverage gaps without changing accounts."

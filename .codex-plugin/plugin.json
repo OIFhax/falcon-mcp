@@ -1,21 +1,33 @@
 {
   "name": "falcon-mcp",
-  "version": "0.1.0",
-  "description": "Connect Codex to CrowdStrike Falcon with a local MCP server and required Falcon API credentials.",
+  "version": "0.2.0",
+  "description": "Run CrowdStrike Falcon MCP locally and use 20 Codex skills for investigations, response, evidence collection and administration.",
   "author": {
     "name": "OIFhax and HTS-CyberSecurity"
   },
   "repository": "https://github.com/OIFhax/falcon-mcp",
   "license": "MIT",
-  "keywords": ["crowdstrike", "falcon", "security", "mcp"],
+  "keywords": [
+    "crowdstrike",
+    "falcon",
+    "security",
+    "mcp"
+  ],
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Falcon MCP",
-    "shortDescription": "Connect to CrowdStrike Falcon without Docker",
-    "longDescription": "Use Falcon investigation and administration tools from Codex. Runs locally with uv and authenticates using your Falcon API client ID and client secret.",
+    "shortDescription": "Run Falcon MCP with 20 operator skills",
+    "longDescription": "Connect with your own scoped Falcon API client. Investigate alerts, hunt threats, troubleshoot endpoints and plan approved changes with the bundled skills. Some workflows require separate integrations.",
     "developerName": "OIFhax and HTS-CyberSecurity",
     "category": "Security",
-    "capabilities": ["Read", "Write"],
-    "defaultPrompt": ["Check the Falcon connection and list enabled modules."]
-  }
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Run the Falcon startup check and list enabled modules without displaying secrets.",
+      "Use the Falcon alert triage skill to explain what information you need. Make no changes."
+    ]
+  },
+  "skills": "./skills/"
 }

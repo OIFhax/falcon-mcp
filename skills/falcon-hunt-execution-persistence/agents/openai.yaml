@@ -1,0 +1,4 @@
+interface:
+  display_name: "Falcon Execution and Persistence Hunt"
+  short_description: "Hunt suspicious execution and persistence"
+  default_prompt: "Use $falcon-mcp:falcon-hunt-execution-persistence to hunt for suspicious execution and persistence in CrowdStrike Falcon."
