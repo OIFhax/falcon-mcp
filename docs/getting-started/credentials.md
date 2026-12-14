@@ -3,9 +3,13 @@
 <!-- meta:section getting-started -->
 <!-- meta:link-base /falcon-mcp/ -->
 
-Before using the Falcon MCP Server, you need to create API credentials in your CrowdStrike console.
+[Request a Falcon API key](../deployment/codex-plugin.md#request-a-falcon-api-key)
+from your **Falcon API administrator**.
+Skip client creation and use the credentials and region provided by your administrator.
 
 ## Creating API Credentials
+
+These steps are for administrators authorized to create clients.
 
 1. **Log into your CrowdStrike console**
 2. **Navigate to Support > API Clients and Keys**

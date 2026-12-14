@@ -9,7 +9,11 @@ The Falcon MCP Server is available on the [AWS Marketplace](https://aws.amazon.c
 
 ### CrowdStrike API Credentials
 
-Create API credentials in your CrowdStrike console:
+[Request a Falcon API key](codex-plugin.md#request-a-falcon-api-key)
+from your **Falcon API administrator**.
+Specify Amazon Bedrock as the intended use and skip the creation steps below.
+
+Administrators authorized to create clients can use the following steps.
 
 1. Log into your CrowdStrike console
 2. Navigate to **Support > API Clients and Keys**

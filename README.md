@@ -108,7 +108,11 @@ in one plugin. See the [skill catalog](docs/deployment/codex-skills.md) for exam
 
 ### Setting Up CrowdStrike API Credentials
 
-Before using the Falcon MCP Server, you need to create API credentials in your CrowdStrike console:
+[Request a Falcon API key](docs/deployment/codex-plugin.md#request-a-falcon-api-key)
+from your **Falcon API administrator**.
+Skip the client creation steps below.
+
+Administrators authorized to create API clients can use the CrowdStrike console.
 
 1. **Log into your CrowdStrike console**
 2. **Navigate to Support > API Clients and Keys**
@@ -1853,6 +1857,7 @@ You can integrate the Falcon MCP server with your editor or AI assistant. Here a
 The Codex plugin runs Falcon MCP locally through `uv` and includes
 [20 operator skills](docs/deployment/codex-skills.md) with their scripts, templates and playbooks.
 One installation enables the server and the skills. There is no separate skill-copy step.
+Use the [API key request template](docs/deployment/codex-plugin.md#request-a-falcon-api-key).
 The plugin requires a Falcon API client ID and client secret. Its interactive setup helper saves
 credentials outside the repository and plugin cache so the Codex desktop app can use them.
 

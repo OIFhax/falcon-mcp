@@ -13,7 +13,10 @@ Opening this repository alone does not authorize installation, credential change
    If the marketplace already exists, verify its source before upgrading. Preserve unrelated
    MCP registrations and personal skills. Resolve a source conflict with the operator.
 3. Run the local configuration check from the checkout. Never open or print the configuration file.
-   If credentials are missing, give the operator the following **terminal-only** setup command.
+   If an operator needs a Falcon API key, direct them to their **Falcon API administrator**.
+   Offer the [request template](docs/deployment/codex-plugin.md#request-a-falcon-api-key).
+   Do not issue a key as part of installation or ask for credentials in chat.
+   Once the operator has credentials, give them the following **terminal-only** setup command.
    They enter their own scoped client ID, secret and trusted Falcon API region directly into the
    interactive prompts. Skip setup when their existing configuration is valid unless they request rotation.
 

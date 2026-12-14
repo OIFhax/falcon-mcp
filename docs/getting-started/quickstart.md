@@ -7,6 +7,12 @@ This guide gets you from zero to a working Falcon MCP Server connection in 5 min
 
 ## Step 1: Get API Credentials
 
+[Request a Falcon API key](../deployment/codex-plugin.md#request-a-falcon-api-key)
+from your **Falcon API administrator**.
+Once you receive your credentials, continue to Step 2.
+
+Administrators authorized to create clients can use the following steps.
+
 1. Log into your CrowdStrike console
 2. Navigate to **Support > API Clients and Keys**
 3. Click **Add new API client** and configure:

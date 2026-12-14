@@ -9,6 +9,23 @@ The plugin runs the Python server locally over stdio. Codex starts and stops it 
 locked dependencies in this repository. One plugin install includes the [20 operator skills](codex-skills.md),
 their reference guides, scripts and template. You can use it without Docker.
 
+## Request a Falcon API key
+
+**Request a Falcon API key from your Falcon API administrator.** If you already have an approved
+client for this use, continue with setup.
+
+You can adapt this request for your administrator.
+
+> Please issue a Falcon API client for [name and work email] to use Falcon MCP for
+> [business purpose]. The target is [Falcon tenant or CID and region, if known]. I need
+> [modules or tasks] with [read access and any necessary write access, with a reason for each].
+> Please confirm the API region and provide the client ID and secret through a secure channel.
+
+If you are unsure which [API scopes](../../README.md#required-api-scopes-by-module) to request,
+describe the tasks so your administrator can identify the minimum access. Leave secrets out of the
+request and out of Codex chat. Once you receive the credentials, enter them in the
+[interactive setup helper](#configure-your-falcon-connection).
+
 ## Ask Codex to set it up
 
 Open a trusted clone of the chosen fork in local Codex and paste this request.
@@ -27,8 +44,9 @@ also describe the verification steps.
 - Git and a Codex CLI with plugin support (`codex plugin --help`).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) available on the PATH used by Codex.
 - Python 3.11 or higher. uv can download a compatible Python runtime when one is unavailable locally.
-- A Falcon API **client ID and client secret**, created in Falcon's API Clients and Keys page, with
-  the [scopes needed by your modules](../../README.md#required-api-scopes-by-module).
+- An approved Falcon API **client ID and client secret** with the
+  [scopes needed by your modules](../../README.md#required-api-scopes-by-module).
+  Use the [API key request template](#request-a-falcon-api-key).
 - Network access to download Python dependencies on first launch and to reach your Falcon API region.
 
 Falcon uses the client ID and secret together to obtain its API access token. Both are required.

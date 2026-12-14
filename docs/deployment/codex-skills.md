@@ -64,7 +64,9 @@ the instructions for each workflow.
 
 ## What the operator supplies
 
-- An approved Falcon client, API region and target CID. Start with read scopes. A listed
+- An approved Falcon client, API region and target CID.
+  [Request a Falcon API key](codex-plugin.md#request-a-falcon-api-key) from your Falcon API administrator.
+  Start with read scopes. A listed
   tool can still require an additional permission, module or product license. Scope and tenant
   access must be verified separately for each operation.
 - Real Time Response (RTR) needs the appropriate Falcon permissions, a reachable host and a
